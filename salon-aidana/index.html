@@ -476,6 +476,26 @@
   }
   @media (max-width:700px) and (orientation:landscape){ .hr .kz-stage{height:calc(100dvh - 70px - env(safe-area-inset-top) - env(safe-area-inset-bottom))} }
 
+  /* ---------- Les événements de l'accueil (cartes sur téléphone) ---------- */
+  .ev-rail{display:contents}
+  @media (max-width:700px){
+    header{flex-direction:column;align-items:stretch;gap:14px}
+    .hdr-r{order:-1;justify-content:space-between}
+    .hdr-r .lang button{padding:5px 10px;font-size:12px}
+    .hdr-r #soundBtn{padding:6px 12px;font-size:12.5px}
+    .title-row{display:block}
+    h1{font-size:clamp(34px,10.5vw,46px)}
+    .ev-rail{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 14px;margin:16px -14px 0;padding:2px 14px 8px;scrollbar-width:none}
+    .ev-rail::-webkit-scrollbar{display:none}
+    .ev-rail .paris-ev{flex:none;scroll-snap-align:start;width:max-content;min-width:170px;min-height:92px;border:1px solid var(--border2);border-radius:16px;padding:12px 14px 11px;background:linear-gradient(160deg,var(--surface2),var(--surface));justify-content:space-between;gap:10px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+    .ev-rail .paris-ev.fresh{border-color:rgba(233,199,123,.55);box-shadow:0 0 0 3px rgba(233,199,123,.08),0 6px 16px rgba(0,0,0,.25)}
+    .ev-rail .pe-t,.ev-rail .su-t,.ev-rail .hr-t,.ev-rail .nb-t,.ev-rail .evy-bt{font-size:27px;white-space:nowrap;line-height:1}
+    .ev-rail .kz-t,.ev-rail .qz-t{font-size:19px;white-space:nowrap}
+    .ev-rail .nb-t small{display:none}
+    .ev-rail .pe-d{font-size:9.5px;letter-spacing:.1em;white-space:nowrap;gap:6px;width:100%}
+    .ev-rail .pe-play{margin-left:auto;padding:3px 9px;font-size:9.5px}
+  }
+
   @media (prefers-reduced-motion:reduce){
 
 *{animation:none!important;transition:none!important}}
@@ -488,42 +508,44 @@
       <p class="eyebrow">November 7 — 20</p>
       <div class="title-row">
         <h1><em>Aidana</em>'s living room</h1>
-        <button class="paris-ev" id="parisBtn" type="button" hidden aria-label="Bienvenue à Paris, 10 novembre. Play">
+        <div class="ev-rail" id="evRail">
+          <button class="paris-ev" id="parisBtn" type="button" hidden aria-label="Bienvenue à Paris, 10 novembre. Play">
           <span class="pe-t">Bienvenue à Paris</span>
           <span class="pe-d"><span class="tri"></span>10 novembre<span class="pe-play">Play ▸</span></span>
         </button>
-        <button class="paris-ev" id="kzBtn" type="button" hidden aria-label="Алға, Қазақстан! 11 November. Play">
+          <button class="paris-ev" id="kzBtn" type="button" hidden aria-label="Алға, Қазақстан! 11 November. Play">
           <span class="kz-t">Алға, Қазақстан!</span>
           <span class="pe-d"><span class="kzflag"></span>11 қараша<span class="pe-play">Play ▸</span></span>
         </button>
-        <button class="paris-ev" id="suBtn" type="button" hidden aria-label="Sudoku, 12 to 13 November. Play">
+          <button class="paris-ev" id="suBtn" type="button" hidden aria-label="Sudoku, 12 to 13 November. Play">
           <span class="su-t">Sudoku</span>
           <span class="pe-d"><span class="sugrid"></span>12–13 November<span class="pe-play">Play ▸</span></span>
         </button>
-        <button class="paris-ev" id="su2Btn" type="button" hidden aria-label="Hard sudoku, 16 to 17 November. Play">
+          <button class="paris-ev" id="su2Btn" type="button" hidden aria-label="Hard sudoku, 16 to 17 November. Play">
           <span class="su-t">Sudoku<small class="su-hard">hard</small></span>
           <span class="pe-d"><span class="sugrid"></span>16–17 November<span class="pe-play">Play ▸</span></span>
         </button>
-        <button class="paris-ev" id="qzBtn" type="button" hidden aria-label="CR7 quiz, 13 November. Play">
+          <button class="paris-ev" id="qzBtn" type="button" hidden aria-label="CR7 quiz, 13 November. Play">
           <span class="qz-t">CR7 Quiz</span>
           <span class="pe-d"><span class="qz7">7</span>13 November<span class="pe-play">Play ▸</span></span>
         </button>
-        <button class="paris-ev" id="hrBtn" type="button" hidden aria-label="Lights Out, 18 &amp; 19 November. Play">
+          <button class="paris-ev" id="hrBtn" type="button" hidden aria-label="Lights Out, 18 &amp; 19 November. Play">
           <span class="hr-t">Lights Out</span>
           <span class="pe-d"><span class="hreye"></span>18 &amp; 19 November<span class="pe-play">Play ▸</span></span>
         </button>
-        <button class="paris-ev" id="evyBtn" type="button" aria-label="Everything, a little letter. Open">
+          <button class="paris-ev" id="evyBtn" type="button" aria-label="Everything, a little letter. Open">
           <span class="evy-bt">Everything</span>
           <span class="pe-d"><span class="evy-env"></span>A little letter<span class="pe-play">Open ▸</span></span>
         </button>
-        <button class="paris-ev" id="exBtn" type="button" hidden aria-label="L'examen, dictionary test. Play">
+          <button class="paris-ev" id="exBtn" type="button" hidden aria-label="L'examen, dictionary test. Play">
           <span class="nb-t">L'examen<small>A+</small></span>
           <span class="pe-d"><span class="tri"></span>Dictionary test<span class="pe-play">Play ▸</span></span>
         </button>
-        <button class="paris-ev" id="nbBtn" type="button" hidden aria-label="Les nombres. Play">
+          <button class="paris-ev" id="nbBtn" type="button" hidden aria-label="Les nombres. Play">
           <span class="nb-t">Les nombres<small>1 · 2 · 3</small></span>
           <span class="pe-d"><span class="tri"></span>En français<span class="pe-play">Play ▸</span></span>
         </button>
+        </div>
       </div>
     </div>
     <div class="hdr-r">
@@ -783,13 +805,13 @@
     <div class="xfer-sec">
       <p class="xfer-h">1 · Copy your save</p>
       <p class="xfer-p">Everything is in this code: your objects, your choices, your gifts, where you put things.</p>
-      <textarea id="xferOut" readonly rows="3" spellcheck="false" aria-label="Your save code"></textarea>
+      <textarea id="xferOut" readonly rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Your save code"></textarea>
       <button class="btn accent small" type="button" id="xferCopy">Copy the code</button>
     </div>
     <div class="xfer-sec">
       <p class="xfer-h">2 · Paste it in the new place</p>
       <p class="xfer-p">Open the site where you want your house (for example the app on your home screen), come back here and paste the code.</p>
-      <textarea id="xferIn" rows="3" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="Paste your code here" aria-label="Paste a save code"></textarea>
+      <textarea id="xferIn" rows="3" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" placeholder="Paste your code here" aria-label="Paste a save code"></textarea>
       <button class="btn small" type="button" id="xferLoad">Load this save</button>
       <p class="xfer-msg" id="xferMsg"></p>
     </div>
@@ -8638,19 +8660,25 @@ document.addEventListener('keydown', e=>{ if (!$('ex').hidden && e.key==='Escape
 
 
 /* ---------- Sauvegarde & transfert (pour passer du site à l'app de l'écran d'accueil) ---------- */
-const XF_PRE = 'AIDANA1:', XF_PRE0 = 'AIDANA0:';
+const XF_PRE = 'AIDANA1:', XF_PRE0 = 'AIDANA0:', XF_PRE2 = 'aidana2:', XF_PRE3 = 'aidana3:';
+const B32 = 'abcdefghijklmnopqrstuvwxyz234567';
+function b32e(bytes){ let out = '', bits = 0, val = 0; for (const b of bytes){ val = (val << 8) | b; bits += 8; while (bits >= 5){ out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; } val &= (1 << bits) - 1; } if (bits > 0) out += B32[(val << (5 - bits)) & 31]; return out; }
+function b32d(str){ const out = []; let bits = 0, val = 0; for (const ch of str){ const k = B32.indexOf(ch); if (k < 0) continue; val = (val << 5) | k; bits += 5; if (bits >= 8){ out.push((val >>> (bits - 8)) & 255); bits -= 8; } val &= (1 << bits) - 1; } return new Uint8Array(out); }
 const b64e = bytes=>{ let s0 = ''; for (let i=0;i<bytes.length;i+=0x8000) s0 += String.fromCharCode.apply(null, bytes.subarray(i, i+0x8000)); return btoa(s0); };
 const b64d = str=>{ const bin = atob(str); const out = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i); return out; };
 async function xfEncode(){
   const json = JSON.stringify({ v:1, state, sound: store.get(SOUND_KEY) }), raw = new TextEncoder().encode(json);
-  try { if (typeof CompressionStream !== 'undefined'){ const cs = new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip')); return XF_PRE + b64e(new Uint8Array(await new Response(cs).arrayBuffer())); } } catch(e){}
-  return XF_PRE0 + b64e(raw);
+  try { if (typeof CompressionStream !== 'undefined'){ const cs = new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip')); return XF_PRE2 + b32e(new Uint8Array(await new Response(cs).arrayBuffer())); } } catch(e){}
+  return XF_PRE3 + b32e(raw);
 }
 async function xfDecode(code){
   code = String(code||'').replace(/\s+/g,'');
-  let bytes;
-  if (code.startsWith(XF_PRE)){ const ds = new Blob([b64d(code.slice(XF_PRE.length))]).stream().pipeThrough(new DecompressionStream('gzip')); bytes = new Uint8Array(await new Response(ds).arrayBuffer()); }
+  let bytes; const low = code.toLowerCase();
+  if (low.startsWith(XF_PRE2)){ const ds = new Blob([b32d(low.slice(XF_PRE2.length))]).stream().pipeThrough(new DecompressionStream('gzip')); bytes = new Uint8Array(await new Response(ds).arrayBuffer()); }
+  else if (low.startsWith(XF_PRE3)) bytes = b32d(low.slice(XF_PRE3.length));
+  else if (code.startsWith(XF_PRE)){ const ds = new Blob([b64d(code.slice(XF_PRE.length))]).stream().pipeThrough(new DecompressionStream('gzip')); bytes = new Uint8Array(await new Response(ds).arrayBuffer()); }
   else if (code.startsWith(XF_PRE0)) bytes = b64d(code.slice(XF_PRE0.length));
+  else if (low.startsWith('aidana1:') || low.startsWith('aidana0:')) throw new Error('old');
   else throw new Error('format');
   const data = JSON.parse(new TextDecoder().decode(bytes));
   if (!data || !data.state || !data.state.opened) throw new Error('content');
@@ -8676,7 +8704,7 @@ $('xferCopy').addEventListener('click', async ()=>{
 });
 $('xferLoad').addEventListener('click', async ()=>{
   const msg = $('xferMsg');
-  let data; try { data = await xfDecode($('xferIn').value); } catch(e){ msg.className = 'xfer-msg no'; msg.textContent = 'This code doesn\'t look right. Copy it again, all of it.'; SFX.nope(); return; }
+  let data; try { data = await xfDecode($('xferIn').value); } catch(e){ msg.className = 'xfer-msg no'; msg.textContent = e && e.message==='old' ? 'This is an old code and the phone changed its letters. Make a new code on the other side (it starts with « aidana2 ») and paste that one.' : 'This code doesn\'t look right. Copy it again, all of it.'; SFX.nope(); return; }
   if (!xfArmed){ xfArmed = true; $('xferLoad').textContent = 'Tap again to replace this house'; msg.className = 'xfer-msg'; msg.textContent = `Save found (${Object.keys(data.state.opened).length} doors opened). It will replace everything here.`; return; }
   store.set(STORE_KEY, JSON.stringify(data.state)); if (data.sound != null) store.set(SOUND_KEY, data.sound);
   msg.className = 'xfer-msg ok'; msg.textContent = 'Welcome home ✓'; SFX.final();
