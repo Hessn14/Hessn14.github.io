@@ -431,6 +431,16 @@
   .evy-turn{text-align:center;font-size:11px;color:#b09a8a;margin-top:8px;letter-spacing:.06em}
   @keyframes evyIn{to{opacity:1;transform:none}}
 
+  /* ---------- L'examen ---------- */
+  .ex-pv{width:min(220px,60vw);height:120px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border2);border-radius:12px}
+  .ex-pv canvas{image-rendering:pixelated}
+  .ex-q .nb-word{text-align:center}
+  .ex-blank{color:#9fb6ff;letter-spacing:.06em}
+  .ex-write{margin-top:6px}
+  .ex-art .qz-o{font-size:22px}
+  .ex-mention{font-family:'Parisienne','Snell Roundhand',cursive;font-size:34px;color:#f3d9de;line-height:1.1}
+  #ex .su-rw{grid-template-columns:repeat(2,minmax(0,1fr))}
+
   @media (prefers-reduced-motion:reduce){
 
 *{animation:none!important;transition:none!important}}
@@ -470,6 +480,10 @@
         <button class="paris-ev" id="evyBtn" type="button" aria-label="Everything, a little letter. Open">
           <span class="evy-bt">Everything</span>
           <span class="pe-d"><span class="evy-env"></span>A little letter<span class="pe-play">Open ▸</span></span>
+        </button>
+        <button class="paris-ev" id="exBtn" type="button" hidden aria-label="L'examen, dictionary test. Play">
+          <span class="nb-t">L'examen<small>A+</small></span>
+          <span class="pe-d"><span class="tri"></span>Dictionary test<span class="pe-play">Play ▸</span></span>
         </button>
         <button class="paris-ev" id="nbBtn" type="button" hidden aria-label="Les nombres. Play">
           <span class="nb-t">Les nombres<small>1 · 2 · 3</small></span>
@@ -706,6 +720,20 @@
     <div class="su-reward" id="nbReward" hidden>
       <p class="paris-lead">Your gift</p>
       <div class="kz-rewards su-rw" id="nbRewards"></div>
+    </div>
+  </div>
+</div>
+
+<div class="paris qzw nbw" id="ex" hidden>
+  <div class="paris-box qz-box" role="dialog" aria-modal="true" aria-label="L'examen">
+    <div class="paris-head">
+      <div><span class="nb-t">L'examen</span><span class="pe-d"><span class="tri"></span>20 words from your dictionary</span></div>
+      <button class="x" id="exClose" aria-label="Close">✕</button>
+    </div>
+    <div class="qz-body" id="exBody"></div>
+    <div class="su-reward">
+      <p class="paris-lead">Gifts to win</p>
+      <div class="kz-rewards su-rw" id="exRewards"></div>
     </div>
   </div>
 </div>
@@ -3439,7 +3467,7 @@ function withG(s, fn){ const [dx,dy] = gOff(s); X.save(); X.translate(dx,dy); fn
 const G_BACK = ['gdoor','gposter','gplate','gshelf','gtools','gneon','glights'];
 const G_SORT = { gdisplay:139, car:147, glounge:156, gpets:157.9, gtires:158 };
 Object.assign(G_SORT, EV_GSORT); G_BACK.push('ev_mona','ev_dombra','ev_tuskiiz','ev_jersey','ev_knife','ev_mirror','ev_doll');
-function gHas(s){ if (isEv(s)) return s!=='ev_baguette' && s!=='ev_pigeon' && s!=='ev_berkut' && s!=='ev_boo' && evWhere(s)==='garage'; return s==='car' ? gGift() : !!gPick(s); }
+function gHas(s){ if (isEv(s)) return s!=='ev_baguette' && s!=='ev_pigeon' && s!=='ev_berkut' && s!=='ev_boo' && s!=='ev_owl' && evWhere(s)==='garage'; return s==='car' ? gGift() : !!gPick(s); }
 function gFront(){ return (G().front || []).filter(gHas); }
 function gIsFront(s){ return gFront().includes(s); }
 function gLightsOn(){ return !!gPick('glights') && !G().lightsOff; }
@@ -3978,7 +4006,7 @@ function mOff(s){ const o = (M().pos && M().pos[s]) || [0,0]; return M_WALLFURN[
 function withM(s, fn){ const [dx,dy] = mOff(s); X.save(); X.translate(dx,dy); fn(); X.restore(); }
 const M_BACK = ['mrug','mwindow','mscore','mposter','mrifle','mneon','mshelf','mlights','ev_jersey','ev_knife','ev_mona','ev_dombra','ev_tuskiiz','ev_mirror','ev_doll'];
 const M_SORT = Object.assign({ mdesk:110, mconsole:114, marcade:121, mchair:130, mpets:152, msnack:153 }, EV_MSORT);
-function mHas(s){ if (isEv(s)) return s!=='ev_baguette' && s!=='ev_pigeon' && s!=='ev_berkut' && s!=='ev_boo' && evWhere(s)==='gaming'; return s==='mdesk' ? mGift() : !!mPick(s); }
+function mHas(s){ if (isEv(s)) return s!=='ev_baguette' && s!=='ev_pigeon' && s!=='ev_berkut' && s!=='ev_boo' && s!=='ev_owl' && evWhere(s)==='gaming'; return s==='mdesk' ? mGift() : !!mPick(s); }
 function mFront(){ return (M().front || []).filter(mHas); }
 function mIsFront(s){ return mFront().includes(s); }
 function mLightsOn(){ return !!mPick('mlights') && !M().lightsOff; }
@@ -4474,7 +4502,7 @@ function bOff(s){ const o = (BR().pos && BR().pos[s]) || [0,0]; return B_WALLFUR
 function withB(s, fn){ const [dx,dy] = bOff(s); X.save(); X.translate(dx,dy); fn(); X.restore(); }
 const B_BACK = ['bwindow','bart','bsign','blights','ev_jersey','ev_knife','ev_mona','ev_dombra','ev_tuskiiz','ev_mirror','ev_doll'];
 const B_SORT = Object.assign({ bcounter:123, bcocktail:123.5, bpiano:113, bcellar:113.5, bstools:139, blounge:152, bpets:155, bplants:153 }, EV_BSORT);
-function bHas(s){ if (isEv(s)) return s!=='ev_baguette' && s!=='ev_pigeon' && s!=='ev_berkut' && s!=='ev_boo' && evWhere(s)==='bar'; return s==='bcounter' ? bGift() : (s==='bcocktail' ? !!bPick(s) && BR().unwrapped : !!bPick(s)); }
+function bHas(s){ if (isEv(s)) return s!=='ev_baguette' && s!=='ev_pigeon' && s!=='ev_berkut' && s!=='ev_boo' && s!=='ev_owl' && evWhere(s)==='bar'; return s==='bcounter' ? bGift() : (s==='bcocktail' ? !!bPick(s) && BR().unwrapped : !!bPick(s)); }
 function bFront(){ return (BR().front || []).filter(bHas); }
 function bIsFront(s){ return bFront().includes(s); }
 function bLightsOn(){ return !!bPick('blights') && !BR().lightsOff; }
@@ -6234,7 +6262,7 @@ function paintTools(){
 const NO_STORE = ['walls','floor','character'];
 function ownedObjects(){ return ALL_SLOTS.filter(s=>!NO_STORE.includes(s) && pickOf(s)); }
 function itemName(slot){
-  const sp = SPECIALS.find(q=>q.slot===slot) || EVENT.find(q=>q.slot===slot) || KZEV.find(q=>q.slot===slot) || SUEV.find(q=>q.slot===slot) || QZEV.find(q=>q.slot===slot) || KNEV.find(q=>q.slot===slot) || HREV.find(q=>q.slot===slot) || NBEV.find(q=>q.slot===slot); if (sp) return sp.name;
+  const sp = SPECIALS.find(q=>q.slot===slot) || EVENT.find(q=>q.slot===slot) || KZEV.find(q=>q.slot===slot) || SUEV.find(q=>q.slot===slot) || QZEV.find(q=>q.slot===slot) || KNEV.find(q=>q.slot===slot) || HREV.find(q=>q.slot===slot) || NBEV.find(q=>q.slot===slot) || EXEV.find(q=>q.slot===slot); if (sp) return sp.name;
   for (const d of DAYS) for (const pk of d.picks) if (pk.slot===slot){ const o = pk.opts.find(q=>q.id===pickOf(slot)); if (o) return o.name; }
   return slot;
 }
@@ -7505,6 +7533,7 @@ function paintEventBtns(){
   const qb = $('qzBtn'); qb.hidden = !qzOpen(); qb.classList.toggle('fresh', !QS().seen);
   $('hrBtn').hidden = true;                                                                   // Lights Out est terminé
   $('evyBtn').classList.toggle('fresh', !state.evySeen);
+  const exb = $('exBtn'); exb.hidden = !exOn(); exb.classList.toggle('fresh', !ES().seen);
   const nbb = $('nbBtn'); nbb.hidden = !nbOpen(); nbb.classList.toggle('fresh', !NS().seen);
 }
 $('kzBtn').addEventListener('click', openKz);
@@ -8395,6 +8424,161 @@ $('evyCard').addEventListener('keydown', e=>{ if (e.key==='Enter' || e.key===' '
 document.addEventListener('keydown', e=>{ if (!$('evy').hidden && e.key==='Escape') closeEvy(); });
 
 /* =====================================================================
+   L'EXAMEN — les mots du dictionnaire. Récompenses : un diplôme encadré
+   (avec sa mention), et pour un 20/20, Prof, la chouette diplômée.
+   ===================================================================== */
+/* ---------- La chouette ---------- */
+const OWL_BODY = ['...kkkkkk...','..kkkkkkkkt.','....kkkk..t.','.bbbbbbbbbb.','bWWWbbbbWWWb','bYKYbbbbYKYb','bWWWboobWWWb','.bbbbobbbbb.','bBccccccccBb','bBcdccdcccBb','bBccdccdccBb','.BBccccccBB.','..BBccccBB..','..f.f..f.f..'];
+const OWL_PAL = { k:'#1a1a22', t:'#e6bb5c', b:'#b8823e', B:'#7a5226', W:'#f4ead6', Y:'#f2b02a', K:'#1a1208', o:'#e09a3a', c:'#ecd8b2', d:'#b8946a', f:'#d8a040', s:'#7a5226' };
+const OWL_SPR = (()=>{
+  const shut = OWL_BODY.map((row,j)=> (j>=4 && j<=6) ? row.replace(/[WYK]/g, j===5 ? 's' : 'b') : row);
+  const pad = rows=> rows.map(r0=>'..' + r0 + '..');
+  const wings = (rows, up)=>{ const out = pad(rows).map(r0=>r0.split(''));
+    const set = (j,i,ch)=>{ if (out[j]) out[j][i] = ch; };
+    if (up){ [[2,0],[3,0],[3,1],[4,1],[5,1]].forEach(([j,i])=>{ set(j,i,'B'); set(j,15-i,'B'); }); [[4,0],[5,0]].forEach(([j,i])=>{ set(j,i,'b'); set(j,15-i,'b'); }); }
+    else { [[8,1],[9,0],[9,1],[10,0],[11,0]].forEach(([j,i])=>{ set(j,i,'B'); set(j,15-i,'B'); }); [[10,1]].forEach(([j,i])=>{ set(j,i,'b'); set(j,15-i,'b'); }); }
+    out[13] = '................'.split(''); return out.map(a=>a.join('')); };
+  return { stand:OWL_BODY, peck:shut, step:OWL_BODY, sleep:shut, flyU:wings(OWL_BODY, true), flyD:wings(OWL_BODY, false) };
+})();
+function drawOwlSpr(frame, x, y, z, flip, shadow){
+  if (shadow !== false) ell(x, y, z > 2 ? 3 : 4, 1, z > 2 ? 'rgba(0,0,0,.16)' : 'rgba(0,0,0,.28)');
+  const rows = OWL_SPR[frame] || OWL_BODY, w = rows[0].length;
+  spr(rows, OWL_PAL, x - (w>>1), y - 14 - z, flip);
+}
+const OWL = mkFlyer({ slot:'ev_owl', name:'Prof', laps:true, toys:false, arms:true, speed:1.1, cruiseMax:40, h:14,
+  sound:()=>{ blip(430,.2,0,'sine',.05); blip(380,.34,.24,'sine',.05); }, drawSpr:(f,x,y,z,flip,sh)=>drawOwlSpr(f,x,y,z,flip,sh) });
+FLYERS.push(OWL);
+
+/* ---------- Le diplôme encadré ---------- */
+function exMention(n){ return n >= 20 ? 'Félicitations du jury' : n >= 16 ? 'Mention Très bien' : n >= 14 ? 'Mention Bien' : n >= 12 ? 'Mention Assez bien' : n >= 10 ? 'Mention Passable' : 'Ajournée'; }
+function drawDiploma(o,t){
+  const best = Math.max(10, (state.exam && state.exam.best) || 10), stars = best >= 20 ? 4 : best >= 16 ? 3 : best >= 14 ? 2 : best >= 12 ? 1 : 0;
+  r(0,0,32,26,'#5e4418'); r(1,1,30,24,'#c9a24a'); r(1,1,30,1,'#e6c66e'); r(2,2,28,22,'#8a6a2a'); r(3,3,26,20,'#fbf5e6');
+  for (let x=5;x<27;x+=2){ p(x,4,'#d8c49a'); p(x,21,'#d8c49a'); } for (let y=6;y<21;y+=2){ p(4,y,'#d8c49a'); p(27,y,'#d8c49a'); }
+  r(10,6,12,1,'#7a2a3a'); r(9,7,14,1,'#7a2a3a'); r(12,9,8,1,'#2e4a8a');
+  r(7,11,18,1,'#c0b6a2'); r(8,13,16,1,'#c0b6a2');
+  pxText(String(best), 5, 15, '#2a2a2a');
+  for (let k=0;k<stars;k++){ const sx = 15 + k*3 - (stars > 3 ? 1 : 0); p(sx,16,'#e6b422'); p(sx-1,17,'#e6b422'); p(sx+1,17,'#e6b422'); p(sx,17,'#f4d070'); p(sx,18,'#c99a1a'); }
+  ell(24,18,3,3,'#a8222f'); ell(24,18,2,2,'#c83a48'); p(23,17,'#e8707a'); r(22,21,1,4,'#a8222f'); r(26,21,1,4,'#a8222f'); p(22,25,'#a8222f'); p(26,25,'#a8222f');
+}
+const EXEV = [
+  { slot:'ev_diploma', at:10, name:'French diploma', ds:'Framed, with your best mention' },
+  { slot:'ev_owl', at:20, secret:true, name:'Prof, the owl', ds:'A very wise owl who graduated with you' }
+];
+ITEMS.ev_diploma = { draw:drawDiploma, back:true, off:[121,32], bbox:()=>({x:0,y:0,w:32,h:26}) };
+ITEMS.ev_owl = { draw:()=>drawOwlSpr('stand',6,14,0,false,false), bbox:()=>({x:0,y:0,w:12,h:14}) };
+['ev_diploma','ev_owl'].forEach(s=>{ EV_SLOTS.push(s); ALL_SLOTS.push(s); });
+BACK_SPECIALS.push('ev_diploma'); G_BACK.push('ev_diploma'); M_BACK.push('ev_diploma'); B_BACK.push('ev_diploma');
+Object.assign(EV_G, { ev_diploma:[112,20], ev_owl:[123,140] }); Object.assign(EV_M, { ev_diploma:[186,14], ev_owl:[123,140] }); Object.assign(EV_B, { ev_diploma:[120,22], ev_owl:[123,140] });
+XR_NOFLOOR.push('ev_owl');
+Object.assign(VOC, { ev_diploma:{en:'Diploma',fr:'le diplôme'}, ev_owl:{en:'Owl',fr:'la chouette'} });
+
+/* ---------- Les questions ---------- */
+const EX_N = 20, EX_PASS = 10;
+function ES(){ if (!state.exam) state.exam = { best:0, tries:0 }; return state.exam; }
+function exOn(){ return DEV || !!pickOf('ev_dico'); }
+function exAllWords(){ const out = [], seen = new Set();
+  Object.keys(VOC).forEach(s=>{ const v = VOC[s], ens = Array.isArray(v.en) ? v.en : [v.en], frs = Array.isArray(v.fr) ? v.fr : [v.fr];
+    frs.forEach((f,i)=>{ const k = frNorm(f); if (seen.has(k)) return; seen.add(k); out.push({ en:ens[i] || ens[0], fr:f, key:k, slot:s, opt:'abcdefghi'[i] }); }); });
+  return out; }
+const shuf = a=>{ for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+function exNoun(fr){ return fr.replace(/^(le|la|les)\s+/i,'').replace(/^l'/i,''); }
+function exNew(){
+  const all = exAllWords(), owned = [], seen = new Set();
+  frOwned().forEach(it=>{ if (seen.has(it.key)) return; seen.add(it.key); owned.push(it); });
+  shuf(owned);
+  const pool = owned.slice(), extra = shuf(all.filter(w=>!seen.has(w.key)));
+  while (pool.length < EX_N && extra.length) pool.push(Object.assign({ noimg:true }, extra.pop()));
+  const types = shuf(['img','img','img','img','img','img','en','en','en','en','rev','rev','rev','rev','art','art','art','write','write','write']);
+  const qs = [];
+  for (let i=0;i<EX_N && pool.length;i++){
+    let t = types[i];
+    let k = pool.findIndex(w=> (t==='img' || t==='write') ? !w.noimg : (t==='art' ? /^(le |la |les |l')/i.test(w.fr) : true));
+    if (k < 0){ t = 'en'; k = 0; }
+    const w = pool.splice(k,1)[0];
+    let opts = null;
+    if (t==='img' || t==='en' || t==='rev'){ const others = shuf(all.filter(o=>o.key!==w.key && o.en.toLowerCase()!==w.en.toLowerCase())).slice(0,3); opts = shuf([w, ...others]); }
+    if (t==='art') opts = ['le','la','l\'','les'];
+    qs.push({ t, w, opts });
+  }
+  return { qs, i:0, score:0, ans:null, typed:'' };
+}
+let ex = null;
+function exGood(q, a){ if (q.t==='art') return a === frArt(q.w.fr); if (q.t==='write') return frNorm(a) === q.w.key; return a === q.w.key; }
+function exAnswer(a){ if (!ex || ex.ans !== null) return; const q = ex.qs[ex.i]; ex.ans = a; if (q.t==='write') ex.typed = a;
+  const good = exGood(q, a); if (good){ ex.score++; [784,1046].forEach((f,i)=>blip(f,.08,i*.07,'sine',.04)); } else blip(200,.18,0,'sawtooth',.03);
+  paintEx(); }
+function paintEx(){
+  const box = $('exBody'); box.innerHTML = '';
+  if (!ex) ex = exNew();
+  if (ex.i >= ex.qs.length){
+    const n = ex.score, m = exMention(n);
+    box.innerHTML = `<div class="qz-end"><span class="qz-score">${n}<small>/${ex.qs.length}</small></span><p class="ex-mention">${m}</p><p>${n >= 20 ? 'Parfait. Le jury est impressionné. Someone very wise wants to meet you…' : (n >= EX_PASS ? 'Bravo, tu as ton diplôme ! Your best mention is framed on the wall.' : `Il faut ${EX_PASS}/${EX_N} pour avoir le diplôme. Revise with your dictionary and try again!`)}</p></div>`;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'qz-next'; b.textContent = n >= EX_PASS ? 'Repasser l\'examen' : 'Réessayer';
+    b.addEventListener('click', ()=>{ ex = exNew(); SFX.select(); paintEx(); }); box.appendChild(b);
+    paintExRewards(); return;
+  }
+  const q = ex.qs[ex.i], w = q.w;
+  box.insertAdjacentHTML('beforeend', `<div class="qz-top"><span>Question ${ex.i+1} / ${ex.qs.length}</span><span>${ex.score} ✓</span></div><i class="qz-bar nb-bar" style="--p:${ex.i/ex.qs.length}"></i>`);
+  const qd = document.createElement('div'); qd.className = 'nb-q ex-q';
+  if (q.t==='img' || q.t==='write'){ const pv = document.createElement('div'); pv.className = 'ex-pv'; const cv = document.createElement('canvas'); pv.appendChild(cv); qd.appendChild(pv);
+    requestAnimationFrame(()=>{ frItemImage(cv, w); fitCanvas(cv, pv.clientWidth-12, pv.clientHeight-12); }); }
+  const ask = { img:'What is it in French?', en:'How do you say it in French?', rev:'What does it mean in English?', art:'Le, la, l\' or les?', write:'Write it in French' }[q.t];
+  if (q.t==='en') qd.insertAdjacentHTML('beforeend', `<span class="nb-word">${w.en}</span>`);
+  if (q.t==='rev') qd.insertAdjacentHTML('beforeend', `<span class="nb-word">${w.fr}</span>`);
+  if (q.t==='art') qd.insertAdjacentHTML('beforeend', `<span class="nb-word"><span class="ex-blank">___</span> ${exNoun(w.fr)}</span><span class="nb-ask">${w.en}</span>`);
+  if (q.t==='write') qd.insertAdjacentHTML('beforeend', `<span class="nb-ask">${w.en}</span>`);
+  qd.insertAdjacentHTML('beforeend', `<span class="nb-ask">${ask}</span>`);
+  box.appendChild(qd);
+  if (q.t==='write'){
+    const row = document.createElement('div'); row.className = 'frp-f ex-write';
+    row.innerHTML = `<input id="exInput" type="text" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" enterkeyhint="done" placeholder="ex. : le canapé" aria-label="Your answer in French"><button class="btn accent small" type="button" id="exGo">OK</button>`;
+    box.appendChild(row);
+    const inp = row.querySelector('input'); if (ex.ans !== null){ inp.value = ex.typed; inp.disabled = true; row.querySelector('button').disabled = true; }
+    else { setTimeout(()=>{ try { inp.focus({ preventScroll:true }); } catch(e){} }, 50);
+      row.querySelector('button').addEventListener('click', ()=>{ if (inp.value.trim()) exAnswer(inp.value.trim()); });
+      inp.addEventListener('keydown', e=>{ if (e.key==='Enter' && inp.value.trim()){ e.preventDefault(); exAnswer(inp.value.trim()); } }); }
+  } else {
+    const opts = document.createElement('div'); opts.className = 'qz-opts' + (q.t==='art' ? ' nb-nums ex-art' : '');
+    q.opts.forEach(o=>{ const val = q.t==='art' ? o : o.key, label = q.t==='art' ? o : (q.t==='rev' ? o.en : o.fr);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'qz-o'; b.textContent = label;
+      if (ex.ans !== null){ b.disabled = true; if (exGood(q, val)) b.classList.add('ok'); else if (val === ex.ans) b.classList.add('no'); }
+      b.addEventListener('click', ()=>exAnswer(val)); opts.appendChild(b); });
+    box.appendChild(opts);
+  }
+  if (ex.ans !== null){
+    const good = exGood(q, ex.ans);
+    let fb = `${good ? 'Bravo !' : 'Pas tout à fait…'} <b>${w.fr}</b> = ${w.en.toLowerCase()}`;
+    if (q.t==='write' && good && frArt(ex.ans) && frArt(ex.ans) !== frArt(w.fr)) fb += `<br>Careful with the article: <b>${w.fr}</b>.`;
+    box.insertAdjacentHTML('beforeend', `<p class="qz-fb ${good ? 'good' : 'bad'}">${fb}</p>`);
+    const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'qz-next'; nx.textContent = ex.i === ex.qs.length-1 ? 'See my result' : 'Next';
+    nx.addEventListener('click', ()=>{ ex.i++; ex.ans = null; ex.typed = '';
+      if (ex.i >= ex.qs.length){ const S0 = ES(); S0.tries++; S0.best = Math.max(S0.best, ex.score); save();
+        let got = false;
+        if (ex.score >= EX_PASS && !pickOf('ev_diploma')){ grantEv('ev_diploma'); got = true; }
+        if (ex.score >= EX_N && !pickOf('ev_owl')){ grantEv('ev_owl'); got = true; toast('Félicitations du jury ! Prof the owl moved in'); }
+        else if (got) toast('Bravo ! Your diploma is on the wall');
+        if (got){ SFX.final(); refresh(); paintTools(); }
+        if (ex.score >= EX_PASS){ const fl = $('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); } }
+      SFX.tick(); paintEx(); });
+    box.appendChild(nx);
+  }
+  paintExRewards();
+}
+function paintExRewards(){ const box = $('exRewards'); paintEvRewards(EXEV, box, ES().best);
+  box.querySelectorAll('.prw').forEach((c,i)=>{ const ev = EXEV[i]; if (pickOf(ev.slot)) return; const sp = c.querySelector('.tx span'); if (sp) sp.textContent = ev.at >= EX_N ? 'Perfect score: 20/20' : `${ev.at}/${EX_N} or more`; }); }
+function openEx(){
+  if (!exOn()){ toast('Win the dictionary in « Les nombres » first.'); SFX.nope(); return; }
+  if (editing) setEditing(false);
+  if (photoMode) exitPhoto();
+  ex = exNew(); $('ex').hidden = false; document.body.style.overflow = 'hidden'; SFX.open(); paintEx();
+}
+function closeEx(){ $('ex').hidden = true; document.body.style.overflow = ''; ES().seen = true; save(); paintEventBtns(); paintTools(); }
+$('exBtn').addEventListener('click', openEx);
+$('exClose').addEventListener('click', closeEx);
+document.addEventListener('keydown', e=>{ if (!$('ex').hidden && e.key==='Escape') closeEx(); });
+
+/* =====================================================================
    CODES SECRETS
    ===================================================================== */
 const CHEATS = {
@@ -8449,6 +8633,11 @@ const CHEATS = {
   HORROR(){ if (!hrOpen()) return 'Lights Out was on November 18 & 19'; openHr(); return 'Don\'t look behind you'; },
   HRTEST(){ if (!DEV) return 'Nice try'; HREV.forEach(ev=>grantEv(ev.slot)); HS().wins = Math.max(1, HS().wins); refresh(); paintTools(); return 'All Lights Out gifts unlocked'; },
   BOO(){ return callFlyer(BOO); },
+  EXAMEN(){ if (!exOn()) return 'Win the dictionary first'; openEx(); return 'Bonne chance !'; },
+  EXAM(){ if (!exOn()) return 'Win the dictionary first'; openEx(); return 'Bonne chance !'; },
+  OWL(){ return callFlyer(OWL); },
+  CHOUETTE(){ return callFlyer(OWL); },
+  EXTEST(){ if (!DEV) return 'Nice try'; ES().best = 20; grantEv('ev_diploma'); grantEv('ev_owl'); refresh(); paintTools(); return 'Diploma and owl unlocked'; },
   NOMBRES(){ if (!nbOpen() && !pickOf('ev_dico')) return '« Les nombres » opens on November 18'; openNb(); return 'Un, deux, trois…'; },
   NUMBERS(){ if (!nbOpen() && !pickOf('ev_dico')) return '« Les nombres » opens on November 18'; openNb(); return 'Un, deux, trois…'; },
   DICO(){ if (!pickOf('ev_dico')) return 'Win the dictionary first'; openDico(); return 'Mon dictionnaire'; },
@@ -8512,7 +8701,7 @@ function runCheat(){
   const inp = $('cheatInput'), code = inp.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toUpperCase();
   inp.value = '';
   if (!code) return;
-  const fn = (code==='BUTTERFLY' && !pickOf('ev_knife')) || ((code==='PIGEON' || code==='ROUCOU') && !pickOf('ev_pigeon')) || (['BERKUT','AIGLE','EAGLE'].includes(code) && !pickOf('ev_berkut')) || (code==='BOO' && !pickOf('ev_boo')) ? null : CHEATS[code];
+  const fn = (code==='BUTTERFLY' && !pickOf('ev_knife')) || ((code==='PIGEON' || code==='ROUCOU') && !pickOf('ev_pigeon')) || (['BERKUT','AIGLE','EAGLE'].includes(code) && !pickOf('ev_berkut')) || (code==='BOO' && !pickOf('ev_boo')) || (['OWL','CHOUETTE'].includes(code) && !pickOf('ev_owl')) ? null : CHEATS[code];
   if (fn){ SFX.place(); toast(fn()); inp.blur(); }
   else { SFX.nope(); const f = $('cheatForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); toast('Unknown code'); }
 }
