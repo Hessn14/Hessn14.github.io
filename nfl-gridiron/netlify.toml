@@ -1,0 +1,16 @@
+# Déploiement Netlify : build Vite + proxy ESPN (évite les blocages CORS).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/espn-site/*"
+  to = "https://site.api.espn.com/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/espn-cdn/*"
+  to = "https://cdn.espn.com/:splat"
+  status = 200
+  force = true

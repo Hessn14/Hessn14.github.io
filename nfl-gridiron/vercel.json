@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/espn-site/:path*", "destination": "https://site.api.espn.com/:path*" },
+    { "source": "/api/espn-cdn/:path*", "destination": "https://cdn.espn.com/:path*" }
+  ]
+}
