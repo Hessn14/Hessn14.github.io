@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0e15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aidana">
+<meta name="application-name" content="Aidana">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Aidana's living room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +26,8 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
-  html,body{background:var(--bg);color:var(--text)}
+  html,body{background:var(--bg);color:var(--text);overscroll-behavior-y:none}
+  @media (display-mode:standalone){ body{-webkit-user-select:none;user-select:none} input,textarea{-webkit-user-select:text;user-select:text} }
   body{
     font-family:var(--sans);font-size:15px;line-height:1.5;
     min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
@@ -441,6 +450,15 @@
   .ex-mention{font-family:'Parisienne','Snell Roundhand',cursive;font-size:34px;color:#f3d9de;line-height:1.1}
   #ex .su-rw{grid-template-columns:repeat(2,minmax(0,1fr))}
 
+  /* ---------- Sauvegarde & transfert ---------- */
+  .xfer-row{display:flex;justify-content:center;margin:18px 0 4px}
+  .xfer-box{gap:14px}
+  .xfer-sec{display:flex;flex-direction:column;gap:8px;border:1px solid var(--border2);border-radius:14px;padding:14px;background:var(--surface2)}
+  .xfer-h{font-weight:600;color:#fff}.xfer-p{font-size:13.5px;color:var(--muted)}
+  .xfer-sec textarea{width:100%;resize:none;background:var(--bg);border:1px solid var(--border2);border-radius:10px;color:var(--text);font:12px/1.4 ui-monospace,Menlo,monospace;padding:10px;word-break:break-all}
+  .xfer-sec .btn{align-self:flex-start}
+  .xfer-msg{font-size:13.5px;min-height:18px}.xfer-msg.ok{color:#9be0b4}.xfer-msg.no{color:#ffb0b6}
+
   @media (prefers-reduced-motion:reduce){
 
 *{animation:none!important;transition:none!important}}
@@ -553,6 +571,7 @@
     <button class="ghost" type="button" id="cheatBtn">Enter</button>
   </div>
 
+  <p class="xfer-row"><button class="ghost" type="button" id="xferBtn">💾 Save &amp; transfer</button></p>
   <footer id="foot"></footer>
 </div>
 
@@ -734,6 +753,28 @@
     <div class="su-reward">
       <p class="paris-lead">Gifts to win</p>
       <div class="kz-rewards su-rw" id="exRewards"></div>
+    </div>
+  </div>
+</div>
+
+<div class="paris" id="xfer" hidden>
+  <div class="paris-box qz-box xfer-box" role="dialog" aria-modal="true" aria-label="Save and transfer">
+    <div class="paris-head">
+      <div><span class="nb-t">Save &amp; transfer</span><span class="pe-d">Move your house to another place</span></div>
+      <button class="x" id="xferClose" aria-label="Close">✕</button>
+    </div>
+    <div class="xfer-sec">
+      <p class="xfer-h">1 · Copy your save</p>
+      <p class="xfer-p">Everything is in this code: your objects, your choices, your gifts, where you put things.</p>
+      <textarea id="xferOut" readonly rows="3" spellcheck="false" aria-label="Your save code"></textarea>
+      <button class="btn accent small" type="button" id="xferCopy">Copy the code</button>
+    </div>
+    <div class="xfer-sec">
+      <p class="xfer-h">2 · Paste it in the new place</p>
+      <p class="xfer-p">Open the site where you want your house (for example the app on your home screen), come back here and paste the code.</p>
+      <textarea id="xferIn" rows="3" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="Paste your code here" aria-label="Paste a save code"></textarea>
+      <button class="btn small" type="button" id="xferLoad">Load this save</button>
+      <p class="xfer-msg" id="xferMsg"></p>
     </div>
   </div>
 </div>
@@ -8577,6 +8618,54 @@ function closeEx(){ $('ex').hidden = true; document.body.style.overflow = ''; ES
 $('exBtn').addEventListener('click', openEx);
 $('exClose').addEventListener('click', closeEx);
 document.addEventListener('keydown', e=>{ if (!$('ex').hidden && e.key==='Escape') closeEx(); });
+
+
+/* ---------- Sauvegarde & transfert (pour passer du site à l'app de l'écran d'accueil) ---------- */
+const XF_PRE = 'AIDANA1:', XF_PRE0 = 'AIDANA0:';
+const b64e = bytes=>{ let s0 = ''; for (let i=0;i<bytes.length;i+=0x8000) s0 += String.fromCharCode.apply(null, bytes.subarray(i, i+0x8000)); return btoa(s0); };
+const b64d = str=>{ const bin = atob(str); const out = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i); return out; };
+async function xfEncode(){
+  const json = JSON.stringify({ v:1, state, sound: store.get(SOUND_KEY) }), raw = new TextEncoder().encode(json);
+  try { if (typeof CompressionStream !== 'undefined'){ const cs = new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip')); return XF_PRE + b64e(new Uint8Array(await new Response(cs).arrayBuffer())); } } catch(e){}
+  return XF_PRE0 + b64e(raw);
+}
+async function xfDecode(code){
+  code = String(code||'').replace(/\s+/g,'');
+  let bytes;
+  if (code.startsWith(XF_PRE)){ const ds = new Blob([b64d(code.slice(XF_PRE.length))]).stream().pipeThrough(new DecompressionStream('gzip')); bytes = new Uint8Array(await new Response(ds).arrayBuffer()); }
+  else if (code.startsWith(XF_PRE0)) bytes = b64d(code.slice(XF_PRE0.length));
+  else throw new Error('format');
+  const data = JSON.parse(new TextDecoder().decode(bytes));
+  if (!data || !data.state || !data.state.opened) throw new Error('content');
+  return data;
+}
+let xfArmed = false;
+async function openXfer(){
+  if (editing) setEditing(false);
+  $('xfer').hidden = false; document.body.style.overflow = 'hidden'; SFX.open();
+  $('xferOut').value = '…'; $('xferIn').value = ''; $('xferMsg').textContent = ''; $('xferMsg').className = 'xfer-msg'; xfArmed = false; $('xferLoad').textContent = 'Load this save';
+  try { $('xferOut').value = await xfEncode(); } catch(e){ $('xferOut').value = 'Sorry, the save could not be prepared.'; }
+}
+function closeXfer(){ $('xfer').hidden = true; document.body.style.overflow = ''; }
+$('xferBtn').addEventListener('click', openXfer);
+$('xferClose').addEventListener('click', closeXfer);
+$('xferOut').addEventListener('focus', ()=>$('xferOut').select());
+$('xferCopy').addEventListener('click', async ()=>{
+  const ta = $('xferOut'), txt = ta.value; let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){}
+  if (!ok){ try { ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); ok = document.execCommand('copy'); } catch(e){} }
+  $('xferCopy').textContent = ok ? 'Copied ✓' : 'Select the code and copy it';
+  setTimeout(()=>{ $('xferCopy').textContent = 'Copy the code'; }, 2200);
+});
+$('xferLoad').addEventListener('click', async ()=>{
+  const msg = $('xferMsg');
+  let data; try { data = await xfDecode($('xferIn').value); } catch(e){ msg.className = 'xfer-msg no'; msg.textContent = 'This code doesn\'t look right. Copy it again, all of it.'; SFX.nope(); return; }
+  if (!xfArmed){ xfArmed = true; $('xferLoad').textContent = 'Tap again to replace this house'; msg.className = 'xfer-msg'; msg.textContent = `Save found (${Object.keys(data.state.opened).length} doors opened). It will replace everything here.`; return; }
+  store.set(STORE_KEY, JSON.stringify(data.state)); if (data.sound != null) store.set(SOUND_KEY, data.sound);
+  msg.className = 'xfer-msg ok'; msg.textContent = 'Welcome home ✓'; SFX.final();
+  setTimeout(()=>location.reload(), 700);
+});
+document.addEventListener('keydown', e=>{ if (!$('xfer').hidden && e.key==='Escape') closeXfer(); });
 
 /* =====================================================================
    CODES SECRETS
