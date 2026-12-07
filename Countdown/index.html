@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Алматы">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Алматы">
+<meta name="theme-color" content="#0c182c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<title>Алматыға дейін</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, a night letter — few hues, air, fine detail.
+   IDEA: a winter night over the snowy peaks above Almaty, waiting for the arrival.
+   PICTURE: the countdown itself, huge, under falling snow, with the Alatau ridge at the foot.
+   COLOUR and TYPE: midnight ink, snow white, one warm rose accent; Fraunces for figures, Manrope for text.
+   LAYOUT: one column, phone first: title, giant days, h/m/s row, journey bar, details, settings. */
+:root{color-scheme:dark;--bg:#0c182c;--bg2:#12233d;--ink:#eef2fa;--mute:#9fb0c9;--rose:#ff7a92;--ridge:#1d3354;--ridge2:#2a4670;--snow:#f2f5fc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,#081120 0%,var(--bg) 45%,var(--bg2) 100%);background-attachment:fixed;color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.num{font-family:Fraunces,Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ridge{position:fixed;left:0;right:0;bottom:0;width:100%;height:32vh;max-height:300px;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 34px) max(22px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 40px) max(22px,env(safe-area-inset-left));min-height:100%;display:flex;flex-direction:column}
+.kicker{margin:0;color:var(--mute);font-size:15px}
+h1{margin:4px 0 0;font:500 clamp(32px,8vw,44px)/1.05 Fraunces,Georgia,serif;text-wrap:balance}
+h1 em{font-style:italic;font-weight:300}
+.days{margin:clamp(22px,5vh,44px) 0 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.days b{font-weight:300;font-size:clamp(120px,40vw,200px);line-height:.85;letter-spacing:-.03em}
+.days span{font:500 22px/1.2 Fraunces,Georgia,serif;color:var(--mute)}
+.hms{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 8px 10px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cell b{display:block;font-weight:500;font-size:clamp(36px,11vw,52px);line-height:1}
+.cell small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.heart{display:inline-block;width:12px;height:12px;margin-inline-end:6px;vertical-align:-1px}
+.beat{animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg class="ridge" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4670"/><stop offset="1" stop-color="#12233d"/></linearGradient></defs>
+  <path d="M0 70 L40 52 L70 64 L110 30 L150 58 L190 40 L230 66 L270 22 L310 54 L350 38 L400 60 L400 120 L0 120Z" fill="#17294a" opacity=".8"/>
+  <path d="M0 88 L50 62 L90 80 L140 46 L185 76 L230 58 L280 84 L330 50 L370 72 L400 66 L400 120 L0 120Z" fill="url(#rg)"/>
+  <path d="M140 46 L128 58 L137 55 L143 61 L152 54Z M330 50 L319 61 L328 58 L334 63 L342 58Z M50 62 L42 69 L50 67 L56 71 L60 67Z" fill="#f2f5fc" opacity=".9"/>
+</svg>
+<main>
+  <p class="kicker" id="kicker"><svg class="heart beat" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7a92" d="M12 21s-7.5-4.6-9.7-9.3C.6 8 3 4 6.9 4c2.2 0 3.7 1.2 5.1 3 1.4-1.8 2.9-3 5.1-3C21 4 23.4 8 21.7 11.7 19.5 16.4 12 21 12 21z"/></svg><span id="who">Кері санақ</span></p>
+  <h1 id="title"><em>Алматыға</em> дейін</h1>
+
+  <div class="days num" role="timer" aria-live="off"><b id="d">–</b><span id="dl">күн қалды</span></div>
+  <div class="hms num" id="hms">
+    <div class="cell"><b id="h">–</b><small>сағат</small></div>
+    <div class="cell"><b id="m">–</b><small>минут</small></div>
+    <div class="cell"><b id="s">–</b><small>секунд</small></div>
+  </div>
+
+<style>
+.trip{margin-top:28px}
+.bar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:visible}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb3c1,var(--rose))}
+.plane{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;left:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.ends{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--mute)}
+.ends b{color:var(--ink);font-weight:600}
+.facts{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:2px;border-top:1px solid rgba(255,255,255,.1)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.facts li span{color:var(--mute)}
+.facts li b{font-weight:600;text-align:right;white-space:nowrap}
+.facts li b.wrap{white-space:normal}
+</style>
+  <section class="trip" aria-label="Жол">
+    <div class="bar"><div class="fill" id="fill"></div>
+      <svg class="plane" id="plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2f5fc" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>
+    </div>
+    <div class="ends"><span>Париж</span><span>Жолдың <b id="pct">0 %</b> артта</span><span>Алматы</span></div>
+  </section>
+
+  <ul class="facts">
+    <li><span>Кездесу</span><b class="wrap" id="when">27 желтоқсан 2026, 00:00</b></li>
+    <li><span>Сенің уақытыңмен</span><b class="wrap" id="local">–</b></li>
+    <li><span>Алматыда қазір</span><b class="num" id="now">–</b></li>
+    <li><span>Қалған түндер</span><b class="num" id="nights">–</b></li>
+  </ul>
+
+<style>
+details{margin-top:24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+summary{list-style:none;cursor:pointer;padding:14px 18px;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 24px/1 Fraunces,serif;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.set{padding:0 18px 18px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input{font:16px Manrope,system-ui,sans-serif;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;-webkit-appearance:none;appearance:none}
+input[type=time]{color-scheme:dark}
+.hint{margin:0;font-size:13px;color:var(--mute)}
+.done{display:none;margin-top:30px;text-align:center}
+.done h2{margin:0;font:500 clamp(34px,9vw,48px)/1.1 Fraunces,serif;text-wrap:balance}
+.done p{color:var(--mute)}
+body.arrived .days,body.arrived .hms{display:none}
+body.arrived .done{display:block}
+.foot{margin-top:auto;padding-top:120px;font-size:13px;color:var(--mute);text-align:center}
+</style>
+  <div class="done" id="done"><h2>Сен оның қасындасың.</h2><p>Кері санақ аяқталды. Әр минутты қадірлеңдер.</p></div>
+
+  <details>
+    <summary>Баптаулар</summary>
+    <div class="set">
+      <label for="arr">Келу уақыты (Алматы уақыты)
+        <input type="time" id="arr" value="00:00">
+      </label>
+      <p class="hint">Ұшағыңның қону уақытын енгізсең, кездесетін нақты сәтке дейін санайды. Әдепкі бойынша — 27-сі, түнгі 00:00.</p>
+      <label for="nm">Оның есімі (міндетті емес)
+        <input type="text" id="nm" autocomplete="off" placeholder="Тақырыпқа қосу үшін" maxlength="24">
+      </label>
+    </div>
+  </details>
+
+  <p class="foot">Алматы · жыл бойы UTC+5<br>iPhone-да: Бөлісу → «Басты экранға қосу»</p>
+</main>
+
+<script>
+{
+const OFF=5; // Almaty, UTC+5 since March 2024, no DST
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+
+let arrH=0,arrM=0;
+const savedArr=store.get('cd-arr');
+if(savedArr&&/^\d{2}:\d{2}$/.test(savedArr)){$('arr').value=savedArr;[arrH,arrM]=savedArr.split(':').map(Number)}
+const savedNm=store.get('cd-name')||'';
+$('nm').value=savedNm;
+
+let start=Number(store.get('cd-start'));
+if(!start){start=Date.now();store.set('cd-start',String(start))}
+
+const target=()=>Date.UTC(2026,11,27,arrH-OFF,arrM);
+
+function renderStatic(){
+  const t=new Date(target());
+  $('when').textContent='жексенбі, 27 желтоқсан 2026, '+pad(arrH)+':'+pad(arrM)+' (Алматы)';
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  const WD=['жексенбі','дүйсенбі','сейсенбі','сәрсенбі','бейсенбі','жұма','сенбі'],MO=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+  const loc=WD[t.getDay()]+', '+t.getDate()+' '+MO[t.getMonth()]+', '+pad(t.getHours())+':'+pad(t.getMinutes());
+  $('local').textContent=loc+(tz?' ('+tz.split('/').pop().replace(/_/g,' ')+')':'');
+  const n=$('nm').value.trim();
+  const h=$('title');
+  h.textContent='';
+  const e=document.createElement('em');
+  if(n){e.textContent=n;h.append(e,', кездесуімізге дейін')}
+  else{e.textContent='Алматыға';h.append(e,' дейін')}
+  document.title=n?n+' — кездесуге дейін':'Алматыға дейін';
+}
+
+function nightsLeft(now,tgt){
+  const a=new Date(now),b=new Date(tgt);
+  const da=Date.UTC(a.getFullYear(),a.getMonth(),a.getDate());
+  const db=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate());
+  return Math.max(0,Math.round((db-da)/864e5));
+}
+
+let last={};
+function set(id,v){if(last[id]!==v){$(id).textContent=v;last[id]=v}}
+
+function tick(){
+  const now=Date.now(),tgt=target();
+  let diff=Math.max(0,tgt-now);
+  const d=Math.floor(diff/864e5);diff-=d*864e5;
+  const h=Math.floor(diff/36e5);diff-=h*36e5;
+  const m=Math.floor(diff/6e4);diff-=m*6e4;
+  const s=Math.floor(diff/1e3);
+  set('d',String(d));
+  set('h',pad(h));set('m',pad(m));set('s',pad(s));
+  const al=new Date(now+OFF*36e5);
+  const days=['жексенбі','дүйсенбі','сейсенбі','сәрсенбі','бейсенбі','жұма','сенбі'];
+  set('now',days[al.getUTCDay()]+' '+pad(al.getUTCHours())+':'+pad(al.getUTCMinutes()));
+  const nn=nightsLeft(now,tgt);set('nights',nn===0?'Бүгін — сол күн!':String(nn));
+  const st=Math.min(start,tgt-1);
+  const p=Math.min(1,Math.max(0,(now-st)/(tgt-st)));
+  const pct=(p*100).toFixed(p<.1?1:0).replace('.',',');
+  set('pct',pct+' %');
+  $('fill').style.width=(p*100)+'%';$('plane').style.left=(p*100)+'%';
+  document.body.classList.toggle('arrived',tgt-now<=0);
+}
+
+$('arr').addEventListener('change',e=>{
+  const v=e.target.value||'00:00';
+  [arrH,arrM]=v.split(':').map(Number);store.set('cd-arr',v);renderStatic();tick();
+});
+$('nm').addEventListener('input',e=>{store.set('cd-name',e.target.value.trim());renderStatic()});
+
+renderStatic();tick();
+setInterval(tick,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+
+/* falling snow */
+const cv=$('snow'),cx=cv.getContext('2d');
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,flakes=[];
+const dpr=Math.min(2,window.devicePixelRatio||1);
+function size(){
+  W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(110,W*H/9000));
+  flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,v:Math.random()*.5+.25,w:Math.random()*6.28}));
+  if(reduce)draw(0);
+}
+function draw(dt){
+  cx.clearRect(0,0,W,H);cx.fillStyle='rgba(242,245,252,.8)';
+  for(const f of flakes){
+    if(dt){f.y+=f.v*dt*.06*(f.r);f.w+=.01*dt*.06;f.x+=Math.sin(f.w)*.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
+    cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();
+  }
+}
+let prev=0;
+function loop(t){const dt=prev?Math.min(50,t-prev):16;prev=t;draw(dt);requestAnimationFrame(loop)}
+const sizeObs=new ResizeObserver(size);sizeObs.observe(document.documentElement);
+size();
+if(!reduce)requestAnimationFrame(loop);
+}
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
