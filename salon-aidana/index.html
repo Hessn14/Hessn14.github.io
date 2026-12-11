@@ -520,6 +520,12 @@
   .bye-sig{font-size:calc(var(--w)*.1);text-align:right;margin-top:auto}
   @media (max-width:700px){ .bye-card{--w:46vw;height:calc(var(--w)*1.85)} .bye-page{font-size:calc(var(--w)*.062);padding:calc(var(--w)*.07) calc(var(--w)*.065)} }
 
+  .bye-choice{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .6s ease 1.2s,transform .6s ease 1.2s;pointer-events:none}
+  .bye.open .bye-choice{opacity:1;transform:none;pointer-events:auto}
+  .bye-stay{border:0;border-radius:999px;padding:12px 34px;background:linear-gradient(135deg,#f2b8c8,#e2697f);color:#3a0e1a;font:700 16px var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(226,105,127,.35)}
+  .bye-stay:active{transform:scale(.97)}
+  .bye-or{font-size:12.5px;color:rgba(244,234,214,.6);font-style:italic}
+
   @media (prefers-reduced-motion:reduce){
 
 *{animation:none!important;transition:none!important}}
@@ -739,6 +745,7 @@
       </div>
     </div>
     <p class="env-hint" id="byeHint">Tap the card to open it</p>
+    <div class="bye-choice" id="byeChoice"><button type="button" class="bye-stay" id="byeStay">Stay ♥</button><span class="bye-or" id="byeOr">or close the letter, and I'll go</span></div>
   </div>
 </div>
 
@@ -2921,7 +2928,7 @@ function decideHumanRoom(h){
   h.state='idle'; h.timer = rand(60,160)|0;
 }
 function updateHuman(h){
-  if (h.leaving || h.state==='gone'){ if (h.state==='gone') return; leoStep(h); return; }
+  if (h.leaving || h.staying || h.state==='gone'){ if (h.state==='gone' && !h.staying) return; leoStep(h); return; }
   if (h.trick > 0){ h.trick--; if (h.trick % 9 === 0) blip(2200 + (h.trick%3)*300,.02,0,'square',.018); if (!h.trick){ h.state='idle'; h.timer=30; } return; }
   if (h.dance > 0){ h.dance--; if (h.dance===0){ h.state='idle'; h.timer=30; } return; }
   switch (h.state){
@@ -2996,7 +3003,7 @@ function humanGeom(h){
   const seat = h.state==='sitting' ? sofaSeats().find(q=>q.i===h.seat) : null;
   if (seat) pose = 'sit';
   else if (h.state==='petting') pose = 'crouch';
-  else if (h.dance <= 0 && ['walk','toSeat','toPet','toMeet','toTable','toExit','leaveA','leaveC','leaveD'].includes(h.state)) pose = (Math.floor(h.anim/7)%2) ? 'walk1' : 'walk0';
+  else if (h.dance <= 0 && ['walk','toSeat','toPet','toMeet','toTable','toExit','leaveA','leaveC','leaveD','comeA','stayA'].includes(h.state)) pose = (Math.floor(h.anim/7)%2) ? 'walk1' : 'walk0';
   const n = personRows(h.kind, pose).length;
   let x0, y0;
   if (seat){ x0 = Math.round(seat.x-8); y0 = Math.round(seat.y - PERSON[h.kind].hem); }
@@ -8778,7 +8785,7 @@ function drawByeArt(){
 }
 function openBye(){
   if (editing) setEditing(false);
-  const L = $('bye'); L.hidden = false; L.className = 'letter bye'; document.body.style.overflow = 'hidden';
+  const L = $('bye'); L.hidden = false; L.className = 'letter bye'; document.body.style.overflow = 'hidden'; paintByeChoice();
   $('byeHint').textContent = 'Tap the card to open it'; drawByeArt();
 }
 function closeBye(){
@@ -8800,10 +8807,15 @@ function leoLeave(){
 }
 function leoStep(h){
   switch (h.state){
+    case 'comeA': h.fadeA = Math.min(1, h.fadeA + 1/40); h.x += .55; h.dir = 1; h.anim++; if (h.fadeA >= 1){ h.fadeA = 1; leoToHer(); } break;
+    case 'stayA': stepTo(h, ()=>{ h.dir = -1; h.staying = false; h.speed = .4;
+      if (residents()){ HER.dir = 1; HER.state = 'kiss'; HER.timer = 110; h.state = 'kiss'; h.timer = 110; label('leo', 'I\'m staying <b>♥</b>', h.x, h.y - 32); }
+      else { h.state = 'idle'; h.timer = 60; }
+      burst(h.x - 6, h.y - 28, 14, ['#f2b8c8','#ff7aa8','#ffd1dc'], true); [523,659,784].forEach((f,i)=>blip(f,.16,i*.12,'sine',.04)); }); break;
     case 'leaveA': stepTo(h, ()=>{ h.dir = -1; HER.dir = 1; h.state = 'leaveB'; h.timer = 80; }); break;
     case 'leaveB':
       if (h.timer % 20 === 0){ const g = humanGeom(h); burst(g.x0 + 8, g.y0 - 2, 4, ['#f2b8c8','#ff7aa8','#ffd1dc'], true); }
-      if (h.timer === 75) label('leo', 'À bientôt, j\'espère <b>♥</b>', h.x, h.y - 32);
+      if (h.timer === 75) label('leo', 'See you soon, I hope <b>♥</b>', h.x, h.y - 32);
       if (--h.timer <= 0){ h.speed = .65; h.dir = -1; goTo(h, 14, 152, 'leaveC'); } break;
     case 'leaveC': stepTo(h, ()=>{ h.state = 'leaveD'; h.tx = -16; h.ty = 152; }); break;
     case 'leaveD':
@@ -8816,6 +8828,24 @@ function leoStep(h){
 if (state.byeDone && !state.leoGone){ state.leoGone = true; save(); }
 $('byeBtn').addEventListener('click', openBye);
 $('byeClose').addEventListener('click', closeBye);
+function paintByeChoice(){ const back = !!state.leoGone; $('byeStay').textContent = back ? 'Come back ♥' : 'Stay ♥'; $('byeOr').textContent = back ? 'Léo left the house. You can call him back.' : 'or close the letter, and I\'ll go'; }
+function byeStay(){
+  const L = $('bye'), wasGone = !!state.leoGone;
+  state.byeRead = true; state.byeDone = false; state.leoGone = false; save();
+  L.hidden = true; L.className = 'letter bye'; document.body.style.overflow = ''; paintEventBtns();
+  setTimeout(()=>leoCome(wasGone), 400);
+}
+function leoCome(fromOutside){
+  if (scene !== 'room') setScene('room');
+  document.querySelector('.room').scrollIntoView({ behavior:'smooth', block:'center' });
+  [HER, LEO].forEach(h=>{ if (h === LEO && fromOutside) return; if ((h.room||'room') !== 'room') summon(h, 'room'); if (h.state==='sitting') standUp(h); if (h.pet){ h.pet.heldBy = null; h.pet = null; } h.dance = 0; h.trick = 0; });
+  if (residents()){ HER.state = 'idle'; HER.timer = 600; }
+  LEO.leaving = false; LEO.staying = true; LEO.speed = .65; LEO.seat = null;
+  if (fromOutside){ LEO.room = 'room'; LEO.x = -14; LEO.y = 152; LEO.fadeA = 0; LEO.dir = 1; LEO.state = 'comeA'; }
+  else { LEO.fadeA = 1; leoToHer(); }
+}
+function leoToHer(){ const hx = residents() ? clampX(HER.x + 14, HER.y) : 128, hy = residents() ? HER.y : 148; goTo(LEO, hx, hy, 'stayA'); }
+$('byeStay').addEventListener('click', byeStay);
 $('byeCard').addEventListener('click', ()=>{ const L = $('bye'); if (L.classList.contains('open')) return; L.classList.add('open'); $('byeHint').textContent = 'Close it when you\'re ready'; if (!state.byeRead){ state.byeRead = true; save(); } });
 $('byeCard').addEventListener('keydown', e=>{ if (e.key==='Enter' || e.key===' '){ e.preventDefault(); $('byeCard').click(); } });
 document.addEventListener('keydown', e=>{ if (!$('bye').hidden && e.key==='Escape') closeBye(); });
