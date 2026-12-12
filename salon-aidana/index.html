@@ -496,35 +496,6 @@
     .ev-rail .pe-play{margin-left:auto;padding:3px 9px;font-size:9.5px}
   }
 
-  /* ---------- « Pour toi » : la carte de Léo ---------- */
-  .bye-bt{font-family:'Parisienne','Snell Roundhand','Apple Chancery',cursive;font-size:clamp(30px,4vw,38px);line-height:1;color:#f3d9de}
-  .bye-stage{display:flex;flex-direction:column;align-items:center;gap:18px}
-  .bye-card{--w:min(300px,44vw);position:relative;width:calc(var(--w)*2);height:calc(var(--w)*1.48);perspective:2000px;transform:translateX(calc(var(--w)*-.5));transition:transform 1s cubic-bezier(.3,.7,.2,1);cursor:pointer}
-  .bye.open .bye-card{transform:none;cursor:default}
-  .bye-right{position:absolute;left:50%;top:0;width:50%;height:100%;border-radius:2px 10px 10px 2px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-  .bye-cover{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.3,.7,.2,1) .1s;z-index:2}
-  .bye.open .bye-cover{transform:rotateY(-180deg)}
-  .bye-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .bye-front{border-radius:2px 10px 10px 2px;background:linear-gradient(170deg,#1e1946,#3e2866);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12%;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 6px rgba(244,234,214,.08)}
-  .bye-front canvas{width:72%;image-rendering:pixelated;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-  .bye-ft{font-family:'Parisienne','Snell Roundhand','Apple Chancery',cursive;font-size:calc(var(--w)*.15);color:#f3d9de;line-height:1}
-  .bye-back{transform:rotateY(180deg);border-radius:10px 2px 2px 10px}
-  .bye-page{background:#fbf6ec;color:#3a2a2a;padding:calc(var(--w)*.09) calc(var(--w)*.08);overflow:auto;display:flex;flex-direction:column;gap:calc(var(--w)*.03);
-    font:italic 400 calc(var(--w)*.05)/1.45 var(--serif);background-image:linear-gradient(transparent 0 calc(100% - 1px),rgba(122,42,58,.06) 0);background-size:100% 1.45em}
-  .bye-back{background-color:#f8f2e6;box-shadow:inset -14px 0 20px -14px rgba(0,0,0,.18)}
-  .bye-right{box-shadow:0 24px 60px rgba(0,0,0,.5),inset 14px 0 20px -14px rgba(0,0,0,.18)}
-  .bye-lang{font:600 calc(var(--w)*.034) var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#b09a8a}
-  .bye-hi,.bye-sig{font-family:'Parisienne','Snell Roundhand','Apple Chancery',cursive;font-style:normal;color:#7a2a3a;line-height:1.1}
-  .bye-hi{font-size:calc(var(--w)*.09)}
-  .bye-love{color:#7a2a3a}
-  .bye-sig{font-size:calc(var(--w)*.1);text-align:right;margin-top:auto}
-  @media (max-width:700px){ .bye-card{--w:46vw;height:calc(var(--w)*1.85)} .bye-page{font-size:calc(var(--w)*.062);padding:calc(var(--w)*.07) calc(var(--w)*.065)} }
-
-  .bye-choice{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .6s ease 1.2s,transform .6s ease 1.2s;pointer-events:none}
-  .bye.open .bye-choice{opacity:1;transform:none;pointer-events:auto}
-  .bye-stay{border:0;border-radius:999px;padding:12px 34px;background:linear-gradient(135deg,#f2b8c8,#e2697f);color:#3a0e1a;font:700 16px var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(226,105,127,.35)}
-  .bye-stay:active{transform:scale(.97)}
-  .bye-or{font-size:12.5px;color:rgba(244,234,214,.6);font-style:italic}
 
   @media (prefers-reduced-motion:reduce){
 
@@ -539,10 +510,6 @@
       <div class="title-row">
         <h1><em>Aidana</em>'s living room</h1>
         <div class="ev-rail" id="evRail">
-          <button class="paris-ev" id="byeBtn" type="button" aria-label="Pour toi, a letter from Léo. Open">
-            <span class="bye-bt">Pour toi</span>
-            <span class="pe-d"><span class="evy-env"></span>From Léo<span class="pe-play">Open ▸</span></span>
-          </button>
           <button class="paris-ev" id="parisBtn" type="button" hidden aria-label="Bienvenue à Paris, 10 novembre. Play">
           <span class="pe-t">Bienvenue à Paris</span>
           <span class="pe-d"><span class="tri"></span>10 novembre<span class="pe-play">Play ▸</span></span>
@@ -731,21 +698,6 @@
         </div>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="letter bye" id="bye" hidden>
-  <button class="x letter-x" id="byeClose" aria-label="Close">✕</button>
-  <div class="bye-stage">
-    <div class="bye-card" id="byeCard" role="button" tabindex="0" aria-label="Open the card">
-      <div class="bye-page bye-right" lang="en"><p class="bye-lang">English</p><p class="bye-hi">My darling love,</p><p>I'm sorry. Truly.</p><p>I miss you every moment, and I can't stop thinking about you. But I'm going to give you the space you need, without asking you for anything.</p><p>This little house is still yours.</p><p>If one day you feel like giving me another chance, I'll be here to treat you like the princess you are.</p><p>To the woman of my life: see you soon, I hope.</p><p class="bye-love">I love you.</p><p class="bye-sig">Léo</p></div>
-      <div class="bye-cover">
-        <div class="bye-face bye-front"><canvas id="byeArt" width="32" height="40" aria-hidden="true"></canvas><p class="bye-ft">Pour toi</p></div>
-        <div class="bye-face bye-back bye-page" lang="fr"><p class="bye-lang">Français</p><p class="bye-hi">Ma chérie d'amour,</p><p>Je suis désolé. Vraiment.</p><p>Tu me manques à chaque instant, et je ne fais que penser à toi. Mais je vais te laisser l'espace dont tu as besoin, sans rien te demander.</p><p>Cette petite maison reste la tienne.</p><p>Si un jour tu as envie de me redonner une chance, je serai là pour te traiter comme la princesse que tu es.</p><p>À la femme de ma vie : à bientôt, j'espère.</p><p class="bye-love">Je t'aime.</p><p class="bye-sig">Léo</p></div>
-      </div>
-    </div>
-    <p class="env-hint" id="byeHint">Tap the card to open it</p>
-    <div class="bye-choice" id="byeChoice"><button type="button" class="bye-stay" id="byeStay">Stay ♥</button><span class="bye-or" id="byeOr">or close the letter, and I'll go</span></div>
   </div>
 </div>
 
@@ -2841,7 +2793,7 @@ function drawPet(pt,t){
 function mkHuman(id, kind, x, y, speed){ return { id, kind, x, y, tx:x, ty:y, dir:1, state:'idle', timer:60, speed, anim:0, seat:null, pet:null, dance:0 }; }
 const HER = mkHuman('aidana','her',122,148,.36); HER.room = 'room';
 const LEO = mkHuman('leo','me',140,150,.4); LEO.room = 'room';
-function humans(){ const a = []; if (residents()) a.push(HER); if (isFinal() && !state.leoGone) a.push(LEO); return a; }
+function humans(){ const a = []; if (residents()) a.push(HER); if (isFinal()) a.push(LEO); return a; }
 function partner(h){ return h===HER ? (isFinal() && !leoAway() ? LEO : null) : HER; }
 function sofaSeats(){ const o = chosenFor('sofa'); if (!o) return []; const [dx,dy] = offOf('sofa',o); return [{ i:0, x:84+dx, y:86+dy }, { i:1, x:112+dx, y:86+dy }]; }
 function freeSeats(h){ return sofaSeats().filter(s=>!humans().some(q=>q!==h && (q.seat===s.i || (q.state==='toSeat' && q.seatTarget===s.i)))); }
@@ -7662,7 +7614,6 @@ function paintEventBtns(){
   const sb2 = $('su2Btn'); sb2.hidden = !suOpenFor(SUDOKUS.s2); sb2.classList.toggle('fresh', !(state.sudoku2 && state.sudoku2.seen));
   $('letterBtn').hidden = !(state.sudoku && state.sudoku.letter);
   const qb = $('qzBtn'); qb.hidden = !qzOpen(); qb.classList.toggle('fresh', !QS().seen);
-  $('byeBtn').classList.toggle('fresh', !state.byeRead);
   $('hrBtn').hidden = true;                                                                   // Lights Out est terminé
   $('evyBtn').classList.toggle('fresh', !state.evySeen);
   const exb = $('exBtn'); exb.hidden = !exOn(); exb.classList.toggle('fresh', !ES().seen);
@@ -8764,91 +8715,11 @@ $('xferLoad').addEventListener('click', async ()=>{
 });
 document.addEventListener('keydown', e=>{ if (!$('xfer').hidden && e.key==='Escape') closeXfer(); });
 
-/* =====================================================================
-   « Pour toi » — la lettre de Léo, puis Léo quitte la maison
-   ===================================================================== */
-function leoAway(){ return !!state.leoGone || !!LEO.leaving; }
-function drawByeArt(){
-  const cv = $('byeArt'), c = cv.getContext('2d'), P = (x,y,col,w,h)=>{ c.fillStyle = col; c.fillRect(x,y,w||1,h||1); };
-  const G = c.createLinearGradient(0,0,0,40); G.addColorStop(0,'#16133a'); G.addColorStop(1,'#3e2866'); c.fillStyle = G; c.fillRect(0,0,32,40);
-  ['..mmm.','.mm...','mm....','mm....','mm....','.mm...','..mmm.'].forEach((row,j)=>[...row].forEach((ch,i)=>{ if (ch==='m') P(3+i,3+j,'#f4ead6'); }));
-  [[24,4,'#fff'],[28,9,'#cfd8ff'],[15,3,'#fff'],[19,8,'#cfd8ff'],[11,12,'#fff'],[27,15,'#cfd8ff'],[21,13,'#fff']].forEach(([x,y,col])=>P(x,y,col));
-  for (let y=17;y<25;y++){ const h = (y-17)+1; for (let x=16-h;x<16+h;x++) P(x,y,(x+y)%5 ? '#c84a6a' : '#b03e5c'); P(16-h,y,'#fff'); P(15+h,y,'#fff'); }
-  P(15,16,'#fff',2,1); P(8,24,'#8a2e48',16,1); P(20,17,'#8a3a4a',2,4); P(20,16,'#fff',2,1);
-  P(9,25,'#f3e8d4',13,9); P(21,25,'#ddd0b8',1,9);
-  P(10,26,'#8a6a46',7,6); P(11,27,'#ffd27a',5,4);
-  [[12,28],[14,28],[11,29],[12,29],[13,29],[14,29],[15,29],[12,30],[13,30],[14,30],[13,31]].forEach(([x,y])=>P(x,y,'#ff4f86'));
-  P(18,28,'#6a442a',3,6); P(20,31,'#e6c66e');
-  P(0,34,'#e8eef8',32,6); P(0,34,'#ffffff',32,1); for (let x=1;x<32;x+=4) P(x,37,'#d4def0');
-  P(11,35,'#fff0c0',5,1);
-  [[20,35],[22,36],[23,37],[25,38],[26,39]].forEach(([x,y])=>P(x,y,'#b8c4dc'));      // des pas dans la neige, qui s'éloignent
-}
-function openBye(){
-  if (editing) setEditing(false);
-  const L = $('bye'); L.hidden = false; L.className = 'letter bye'; document.body.style.overflow = 'hidden'; paintByeChoice();
-  $('byeHint').textContent = 'Tap the card to open it'; drawByeArt();
-}
-function closeBye(){
-  const L = $('bye'), wasOpen = L.classList.contains('open');
-  L.hidden = true; L.className = 'letter bye'; document.body.style.overflow = '';
-  if (wasOpen){ state.byeRead = true; state.byeDone = true; save(); }
-  paintEventBtns();
-  if (wasOpen && !state.leoGone && isFinal()) setTimeout(leoLeave, 450);
-}
-function leoLeave(){
-  if (state.leoGone || LEO.leaving) return;
-  if (scene !== 'room') setScene('room');
-  document.querySelector('.room').scrollIntoView({ behavior:'smooth', block:'center' });
-  [HER, LEO].forEach(h=>{ if ((h.room||'room') !== 'room') summon(h, 'room'); if (h.state==='sitting') standUp(h); if (h.pet){ h.pet.heldBy = null; h.pet = null; } h.dance = 0; h.trick = 0; });
-  LEO.leaving = true; LEO.fadeA = 1;
-  if (residents()){ HER.state = 'idle'; HER.timer = 600; }
-  const hx = residents() ? clampX(HER.x + 20, HER.y) : 128, hy = residents() ? HER.y : 148;
-  LEO.speed = .65; goTo(LEO, hx, hy, 'leaveA');
-}
-function leoStep(h){
-  switch (h.state){
-    case 'comeA': h.fadeA = Math.min(1, h.fadeA + 1/40); h.x += .55; h.dir = 1; h.anim++; if (h.fadeA >= 1){ h.fadeA = 1; leoToHer(); } break;
-    case 'stayA': stepTo(h, ()=>{ h.dir = -1; h.staying = false; h.speed = .4;
-      if (residents()){ HER.dir = 1; HER.state = 'kiss'; HER.timer = 110; h.state = 'kiss'; h.timer = 110; label('leo', 'I\'m staying <b>♥</b>', h.x, h.y - 32); }
-      else { h.state = 'idle'; h.timer = 60; }
-      burst(h.x - 6, h.y - 28, 14, ['#f2b8c8','#ff7aa8','#ffd1dc'], true); [523,659,784].forEach((f,i)=>blip(f,.16,i*.12,'sine',.04)); }); break;
-    case 'leaveA': stepTo(h, ()=>{ h.dir = -1; HER.dir = 1; h.state = 'leaveB'; h.timer = 80; }); break;
-    case 'leaveB':
-      if (h.timer % 20 === 0){ const g = humanGeom(h); burst(g.x0 + 8, g.y0 - 2, 4, ['#f2b8c8','#ff7aa8','#ffd1dc'], true); }
-      if (h.timer === 75) label('leo', 'See you soon, I hope <b>♥</b>', h.x, h.y - 32);
-      if (--h.timer <= 0){ h.speed = .65; h.dir = -1; goTo(h, 14, 152, 'leaveC'); } break;
-    case 'leaveC': stepTo(h, ()=>{ h.state = 'leaveD'; h.tx = -16; h.ty = 152; }); break;
-    case 'leaveD':
-      h.fadeA = Math.max(0, h.fadeA - 1/40); h.x -= .55; h.dir = -1; h.anim++;
-      if (h.fadeA <= 0){ h.state = 'gone'; h.leaving = false; state.leoGone = true; save();
-        if (residents()){ HER.state = 'idle'; HER.timer = 120; }
-        toast('Léo left the house. The little house is still yours ♥'); paintEventBtns(); } break;
-  }
-}
-if (state.byeDone && !state.leoGone){ state.leoGone = true; save(); }
-$('byeBtn').addEventListener('click', openBye);
-$('byeClose').addEventListener('click', closeBye);
-function paintByeChoice(){ const back = !!state.leoGone; $('byeStay').textContent = back ? 'Come back ♥' : 'Stay ♥'; $('byeOr').textContent = back ? 'Léo left the house. You can call him back.' : 'or close the letter, and I\'ll go'; }
-function byeStay(){
-  const L = $('bye'), wasGone = !!state.leoGone;
-  state.byeRead = true; state.byeDone = false; state.leoGone = false; save();
-  L.hidden = true; L.className = 'letter bye'; document.body.style.overflow = ''; paintEventBtns();
-  setTimeout(()=>leoCome(wasGone), 400);
-}
-function leoCome(fromOutside){
-  if (scene !== 'room') setScene('room');
-  document.querySelector('.room').scrollIntoView({ behavior:'smooth', block:'center' });
-  [HER, LEO].forEach(h=>{ if (h === LEO && fromOutside) return; if ((h.room||'room') !== 'room') summon(h, 'room'); if (h.state==='sitting') standUp(h); if (h.pet){ h.pet.heldBy = null; h.pet = null; } h.dance = 0; h.trick = 0; });
-  if (residents()){ HER.state = 'idle'; HER.timer = 600; }
-  LEO.leaving = false; LEO.staying = true; LEO.speed = .65; LEO.seat = null;
-  if (fromOutside){ LEO.room = 'room'; LEO.x = -14; LEO.y = 152; LEO.fadeA = 0; LEO.dir = 1; LEO.state = 'comeA'; }
-  else { LEO.fadeA = 1; leoToHer(); }
-}
-function leoToHer(){ const hx = residents() ? clampX(HER.x + 14, HER.y) : 128, hy = residents() ? HER.y : 148; goTo(LEO, hx, hy, 'stayA'); }
-$('byeStay').addEventListener('click', byeStay);
-$('byeCard').addEventListener('click', ()=>{ const L = $('bye'); if (L.classList.contains('open')) return; L.classList.add('open'); $('byeHint').textContent = 'Close it when you\'re ready'; if (!state.byeRead){ state.byeRead = true; save(); } });
-$('byeCard').addEventListener('keydown', e=>{ if (e.key==='Enter' || e.key===' '){ e.preventDefault(); $('byeCard').click(); } });
-document.addEventListener('keydown', e=>{ if (!$('bye').hidden && e.key==='Escape') closeBye(); });
+/* Léo reste dans la maison (la lettre « Pour toi » a été retirée) */
+function leoAway(){ return false; }
+function leoStep(h){ h.leaving = false; h.staying = false; h.fadeA = 1; h.state = 'idle'; h.timer = 30; }
+if (state.leoGone || state.byeDone){ state.leoGone = false; state.byeDone = false; save(); }
+LEO.leaving = false; LEO.staying = false; LEO.fadeA = 1;
 
 /* =====================================================================
    CODES SECRETS
@@ -8910,7 +8781,6 @@ const CHEATS = {
   OWL(){ return callFlyer(OWL); },
   CHOUETTE(){ return callFlyer(OWL); },
   EXTEST(){ if (!DEV) return 'Nice try'; ES().best = 20; grantEv('ev_diploma'); grantEv('ev_owl'); refresh(); paintTools(); return 'Diploma and owl unlocked'; },
-  LEORESET(){ if (!DEV) return 'Nice try'; state.leoGone = false; state.byeRead = false; state.byeDone = false; LEO.leaving = false; LEO.fadeA = 1; LEO.state = 'idle'; LEO.timer = 30; LEO.speed = .4; save(); paintEventBtns(); return 'Léo is back (test)'; },
   NOMBRES(){ if (!nbOpen() && !pickOf('ev_dico')) return '« Les nombres » opens on November 18'; openNb(); return 'Un, deux, trois…'; },
   NUMBERS(){ if (!nbOpen() && !pickOf('ev_dico')) return '« Les nombres » opens on November 18'; openNb(); return 'Un, deux, trois…'; },
   DICO(){ if (!pickOf('ev_dico')) return 'Win the dictionary first'; openDico(); return 'Mon dictionnaire'; },
