@@ -123,15 +123,18 @@ th{color:var(--mute);font-weight:500}
 <script>
 {
 /* ---------- Config ----------
-   Paste your PandaScore API token below (https://pandascore.co → dashboard).
-   Leave the placeholder to use demo data. */
-const API_TOKEN = 'PASTE_YOUR_PANDASCORE_TOKEN_HERE';
+   PROXY_URL: your Cloudflare Worker URL (see worker.js), e.g. 'https://cs2-proxy.yourname.workers.dev'.
+   PandaScore blocks direct browser calls (CORS), so the Worker is required on GitHub Pages.
+   The PandaScore token is stored as a secret in the Worker, NOT in this file. */
+const PROXY_URL = '';
+const API_TOKEN = 'PASTE_YOUR_PANDASCORE_TOKEN_HERE'; // only used without PROXY_URL (will hit CORS)
 
 const BASE = 'https://api.pandascore.co';
 // Token from the constant above, or pasted once in the page (saved in this browser only)
 const savedToken = (() => { try { return localStorage.getItem('cs2.token') || ''; } catch { return ''; } })();
 const TOKEN = (API_TOKEN && !API_TOKEN.startsWith('PASTE_')) ? API_TOKEN : savedToken;
-let source = TOKEN ? 'live' : 'demo';   // live | demo
+const PROXY = PROXY_URL.replace(/\/+$/, '');
+let source = (PROXY || TOKEN) ? 'live' : 'demo';   // live | demo
 const calls = [];              // API call log
 const cache = new Map();       // response cache (per session)
 const probCache = new Map();
@@ -152,8 +155,9 @@ async function api(path, params = {}) {
     return data;
   }
 
-  q.set('token', TOKEN);   // query param = simple GET, no CORS preflight
-  const url = BASE + path + '?' + q;
+  let url;
+  if (PROXY) url = PROXY + path + (q.toString() ? '?' + q : '');
+  else { q.set('token', TOKEN); url = BASE + path + '?' + q; }
 
   const t0 = performance.now();
   let r, data;
@@ -162,7 +166,9 @@ async function api(path, params = {}) {
     data = await r.json().catch(() => null);
   } catch (e) {
     logCall({ path, q: shownQuery(q), status: 'ERR', ms: Math.round(performance.now() - t0), remaining: '—', data: { error: e.message } });
-    throw new Error('Network error — the request did not reach PandaScore or was blocked by the browser (CORS). Check the browser console (F12) for details.');
+    throw new Error(PROXY
+      ? 'Network error — could not reach the proxy (' + PROXY + '). Check the Worker URL and that this site\'s address is in ALLOWED_ORIGINS.'
+      : 'PandaScore blocks direct browser calls (CORS). Set PROXY_URL to your Cloudflare Worker (see worker.js).');
   }
   const ms = Math.round(performance.now() - t0);
   logCall({ path, q: shownQuery(q), status: r.status, ms, remaining: r.headers.get('x-rate-limit-remaining') ?? '—', total: r.headers.get('x-total'), data });
@@ -385,19 +391,12 @@ document.body.addEventListener('click', e => {
 
 (async () => {
   if (source === 'live') {
-    setStatus('ok', 'PandaScore');
+    setStatus('ok', PROXY ? 'PandaScore · proxy' : 'PandaScore');
     try { await api('/csgo/leagues', { per_page: 1 }); }
     catch (e) { setStatus('err', 'API error'); $('#banner').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; }
   } else {
     setStatus('demo', 'Demo data');
-    $('#banner').innerHTML = `<div class="banner">Demo mode — fictional teams and players. Paste your PandaScore token to load real CS2 data (saved in this browser only).
-      <form class="row" id="tokForm" style="margin-top:8px"><input id="tokIn" type="password" placeholder="PandaScore API token" autocomplete="off" style="flex:1"><button class="btn acc">Save token</button></form></div>`;
-    $('#tokForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const v = $('#tokIn').value.trim(); if (!v) return;
-      try { localStorage.setItem('cs2.token', v); } catch {}
-      location.reload();
-    });
+    $('#banner').innerHTML = `<div class="banner">Demo mode — fictional teams and players. Set <code>PROXY_URL</code> at the top of the script to your Cloudflare Worker to load real CS2 data.</div>`;
   }
   show('schedule');
 })();
