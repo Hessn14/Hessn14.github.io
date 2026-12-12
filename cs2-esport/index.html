@@ -126,7 +126,7 @@ th{color:var(--mute);font-weight:500}
    PROXY_URL: your Cloudflare Worker URL (see worker.js), e.g. 'https://cs2-proxy.yourname.workers.dev'.
    PandaScore blocks direct browser calls (CORS), so the Worker is required on GitHub Pages.
    The PandaScore token is stored as a secret in the Worker, NOT in this file. */
-const PROXY_URL = '';
+const PROXY_URL = 'https://cs2-proxy.senecaut-leo.workers.dev';
 const API_TOKEN = 'PASTE_YOUR_PANDASCORE_TOKEN_HERE'; // only used without PROXY_URL (will hit CORS)
 
 const BASE = 'https://api.pandascore.co';
