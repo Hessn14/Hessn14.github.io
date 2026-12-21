@@ -86,7 +86,7 @@ h1 em{font-style:italic;font-weight:300}
   </section>
 
   <ul class="facts">
-    <li><span>Кездесу</span><b class="wrap" id="when">27 желтоқсан 2026, 01:35</b></li>
+    <li><span>Кездесу</span><b class="wrap" id="when">29 желтоқсан 2026, 01:35</b></li>
     <li><span>Сенің уақытыңмен</span><b class="wrap" id="local">–</b></li>
     <li><span>Алматыда қазір</span><b class="num" id="now">–</b></li>
     <li><span>Қалған түндер</span><b class="num" id="nights">–</b></li>
@@ -119,7 +119,7 @@ body.arrived .done{display:block}
       <label for="arr">Келу уақыты (Алматы уақыты)
         <input type="time" id="arr" value="01:35">
       </label>
-      <p class="hint">Ұшағыңның қону уақытын енгізсең, кездесетін нақты сәтке дейін санайды. Әдепкі бойынша — 27-сі, түнгі 01:35.</p>
+      <p class="hint">Ұшағыңның қону уақытын енгізсең, кездесетін нақты сәтке дейін санайды. Әдепкі бойынша — 29-ы, түнгі 01:35.</p>
       <label for="nm">Оның есімі (міндетті емес)
         <input type="text" id="nm" autocomplete="off" placeholder="Тақырыпқа қосу үшін" maxlength="24">
       </label>
@@ -145,11 +145,11 @@ $('nm').value=savedNm;
 let start=Number(store.get('cd-start'));
 if(!start){start=Date.now();store.set('cd-start',String(start))}
 
-const target=()=>Date.UTC(2026,11,27,arrH-OFF,arrM);
+const target=()=>Date.UTC(2026,11,29,arrH-OFF,arrM);
 
 function renderStatic(){
   const t=new Date(target());
-  $('when').textContent='жексенбі, 27 желтоқсан 2026, '+pad(arrH)+':'+pad(arrM)+' (Алматы)';
+  $('when').textContent='сейсенбі, 29 желтоқсан 2026, '+pad(arrH)+':'+pad(arrM)+' (Алматы)';
   let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
   const WD=['жексенбі','дүйсенбі','сейсенбі','сәрсенбі','бейсенбі','жұма','сенбі'],MO=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
   const loc=WD[t.getDay()]+', '+t.getDate()+' '+MO[t.getMonth()]+', '+pad(t.getHours())+':'+pad(t.getMinutes());
